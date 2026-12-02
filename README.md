@@ -79,7 +79,7 @@ To go beyond descriptive analysis, I trained two models to predict whether a loa
 loan-default-analysis/
 ├── README.md
 ├── loan_data_cleaning.ipynb    # data cleaning in Python
-├── loan_default_model.ipynb    # default prediction models
+├── loan_analysis.ipynb    # default prediction models
 ├── loan_analysis.sql           # SQL queries used for analysis
 ├── loan_dashboard.pbix         # Power BI dashboard
 └── screenshots/                # dashboard page images
