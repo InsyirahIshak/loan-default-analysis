@@ -33,6 +33,23 @@ Figures below cover loans issued 2008-2016 (about 123K loans, $1.77bn total, 19.
 ![Who Defaults page](screenshots/page2_who_defaults.png)
 ![Recommendation page](screenshots/page3_recommendation.png)
 
+## Predictive Modelling (Extension)
+
+To go beyond descriptive analysis, I trained two models to predict whether a loan defaults, using the 2008-2016 loans (80/20 stratified train/test split).
+
+| Model | AUC | Precision | Recall | F1 |
+|-------|-----|-----------|--------|-----|
+| Logistic Regression | 0.703 | 0.304 | 0.656 | 0.416 |
+| Random Forest | 0.703 | 0.316 | 0.604 | 0.415 |
+
+- **Both models perform the same** (AUC 0.703, moderate predictive power). Logistic regression is preferred because it is simpler and easier to explain.
+- **Trade-off:** logistic regression catches more defaults (66% recall) but flags more good loans by mistake (30% precision), so it works as a risk-screening tool, not an automatic rejection rule.
+- **Top features:** grade, interest rate, loan term, debt-to-income ratio, and home ownership. This is consistent with the dashboard (grade and term). Income mattered less once grade was included.
+- **Limitations:** random split rather than by date, finished loans only, and grade and interest rate overlap (the lender sets one from the other). Results show patterns, not causes.
+
+![ROC curve](screenshots/roc_curve.png)
+![Feature importance](screenshots/feature_importance.png)
+
 ## Tools and Workflow
 
 | Step | Tool | What I did |
@@ -41,6 +58,7 @@ Figures below cover loans issued 2008-2016 (about 123K loans, $1.77bn total, 19.
 | 2. Query | SQL Server Express, SSMS | Imported the clean data into a local database and wrote queries to analyse default rate by grade, purpose, income, term, and year |
 | 3. Visualise | Power BI Desktop | Built DAX measures (Total Loans, Default Rate, Avg Interest Rate) and a 3-page dashboard with filters |
 | 4. Share | GitHub | Notebook, SQL scripts, dashboard file, and screenshots |
+| 5. Model | Python (scikit-learn) | Trained logistic regression and random forest models to predict default and compared them with AUC, precision, and recall |
 
 ## Data
 
@@ -61,6 +79,7 @@ Figures below cover loans issued 2008-2016 (about 123K loans, $1.77bn total, 19.
 loan-default-analysis/
 ├── README.md
 ├── loan_data_cleaning.ipynb    # data cleaning in Python
+├── loan_default_model.ipynb    # default prediction models
 ├── loan_analysis.sql           # SQL queries used for analysis
 ├── loan_dashboard.pbix         # Power BI dashboard
 └── screenshots/                # dashboard page images
